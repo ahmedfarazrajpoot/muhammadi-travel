@@ -2,9 +2,15 @@ const WA = "923005315320";
 const fmt = n => "PKR " + n.toLocaleString("en-PK");
 const grid = document.getElementById("package-grid");
 
+let currentCat = "umrah";
 function renderPackages(cat) {
-  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.filter === cat));
-  grid.innerHTML = PACKAGES.filter(p => p.cat === cat).map(p => `
+  currentCat = cat;
+  document.querySelectorAll("#packages .tabs button").forEach(b => b.classList.toggle("active", b.dataset.filter === cat));
+  let list = PACKAGES.filter(p => p.cat === cat);
+  const sort = document.getElementById("sort-select").value;
+  if (sort === "low") list = [...list].sort((a,b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+  if (sort === "high") list = [...list].sort((a,b) => (b.price ?? -1) - (a.price ?? -1));
+  grid.innerHTML = list.map(p => `
     <article class="card">
       <span class="badge">${p.duration}</span>
       <h3>${p.title}</h3>
@@ -62,3 +68,51 @@ document.getElementById("enquiry-form").addEventListener("submit", e => {
   const text = `Assalamualaikum, enquiry:\nNaam: ${f.get("name")}\nMobile: ${f.get("phone")}\nService: ${f.get("service")}\nShehar: ${f.get("city") || "-"}\nMessage: ${f.get("message") || "-"}`;
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
 });
+
+document.getElementById("sort-select").addEventListener("change", () => renderPackages(currentCat));
+
+// Documents checklist
+const DOCS = {
+  umrah: ["Passport (kam az kam 6 maah valid)", "CNIC copy", "Passport size photos (white background)", "Vaccination card", "Family ke saath hon to B-Form / FRC (jahan relevant)"],
+  china: ["Passport", "CNIC / B-Form", "Degree aur transcripts (attested jahan required)", "Passport size photos", "Medical / police certificate (jahan required)", "Bank statement / sponsor documents (jahan relevant)"],
+  ticketing: ["Passport (kam az kam 6 maah valid)", "CNIC copy", "Valid visa (jis mulk ka ticket hai)", "Pehle ki travel history / purana passport (agar hai)"]
+};
+const DOC_LABEL = {umrah:"Umrah / Hajj", china:"China Scholarship", ticketing:"Ticketing"};
+let docCat = "umrah";
+function renderDocs() {
+  document.querySelectorAll("#doc-tabs button").forEach(b => b.classList.toggle("active", b.dataset.doc === docCat));
+  document.getElementById("doc-list").innerHTML = DOCS[docCat].map((d,i) =>
+    `<label class="doc-item"><input type="checkbox" data-i="${i}"> ${d}</label>`).join("");
+  document.querySelectorAll("#doc-list input").forEach(c => c.addEventListener("change", updateDocs));
+  updateDocs();
+}
+function updateDocs() {
+  const boxes = [...document.querySelectorAll("#doc-list input")];
+  const done = boxes.filter(b => b.checked).map(b => DOCS[docCat][+b.dataset.i]);
+  const pct = boxes.length ? Math.round(done.length / boxes.length * 100) : 0;
+  document.getElementById("doc-progress").textContent = pct + "% (" + done.length + "/" + boxes.length + ")";
+  document.getElementById("doc-bar").style.width = pct + "%";
+  const pending = DOCS[docCat].filter(d => !done.includes(d));
+  const text = "Assalamualaikum, " + DOC_LABEL[docCat] + " documents checklist:\nTayyar: " + (done.join(", ") || "abhi koi nahi") + "\nBaqi: " + (pending.join(", ") || "koi nahi") + "\nFinal list confirm kar dein.";
+  document.getElementById("doc-wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
+}
+document.querySelectorAll("#doc-tabs button").forEach(b =>
+  b.addEventListener("click", () => { docCat = b.dataset.doc; renderDocs(); }));
+renderDocs();
+
+// Budget calculator (estimate only)
+const calcSel = document.getElementById("calc-package");
+calcSel.innerHTML = PACKAGES.filter(p => p.price).map((p,i) =>
+  `<option value="${PACKAGES.indexOf(p)}">${p.title} — ${fmt(p.price)}</option>`).join("");
+function updateCalc() {
+  const p = PACKAGES[+calcSel.value];
+  const persons = Math.max(1, Math.min(50, +document.getElementById("calc-persons").value || 1));
+  const total = p.price * persons;
+  document.getElementById("calc-total").textContent = fmt(total) + " (estimate)";
+  document.getElementById("calc-note").textContent = p.title + " · " + fmt(p.price) + " per person × " + persons + " afraad. Ye estimate hai, final rate WhatsApp par confirm karein.";
+  document.getElementById("calc-wa").href = "https://wa.me/" + WA + "?text=" +
+    encodeURIComponent("Assalamualaikum, budget estimate confirm karna hai: " + p.title + ", " + persons + " afraad, estimate " + fmt(total) + ". Final rate bata dein.");
+}
+calcSel.addEventListener("change", updateCalc);
+document.getElementById("calc-persons").addEventListener("input", updateCalc);
+updateCalc();

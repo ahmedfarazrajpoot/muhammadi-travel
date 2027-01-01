@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammadi Tour, Travel &amp; Ziyarat Pvt Limited — Hajj, Umrah, Ziyarat, Scholarship &amp; Ticketing</title>
 <meta name="description" content="Hajj, Umrah and Ziyarat packages with hotel distance and transport, China scholarship guidance, and Europe & Arab ticketing. Azad Kashmir, Rawalpindi, Islamabad and all Pakistan. Final rate confirmed on WhatsApp 0300 5315320.">
-<link rel="preconnect" href="https://images.unsplash.com">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muhammadi Tour, Travel &amp; Ziyarat Pvt Limited">
+<meta property="og:description" content="Hajj, Umrah, Ziyarat packages hotel distance ke saath, China scholarship guidance aur Europe &amp; Arab ticketing. Final rate WhatsApp 0300 5315320 par confirm karein.">
+<meta property="og:url" content="https://muhammadi-travel.vercel.app/">
+<meta property="og:image" content="https://wallpaperbat.com/img/885514-kaaba-hd-wallpaper-und-hintergrunde.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://videos.pexels.com">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -42,7 +48,7 @@
     <div class="menu-item"><a class="menu-link" href="#b2b">B2B</a></div>
     <div class="menu-item"><button type="button" data-menu="more">More ▾</button>
       <div class="panel" id="panel-more">
-        <a href="#news">News &amp; Updates →</a><a href="#about">About →</a>
+        <a href="#documents">Documents Checklist →</a><a href="#calculator">Budget Calculator →</a><a href="#faq">FAQ →</a><a href="#news">News &amp; Updates →</a><a href="#about">About →</a>
         <a href="#coverage">Coverage →</a><a href="#enquiry">Contact →</a>
       </div></div>
     <div class="menu-item"><a class="menu-link enquiry-btn" href="#enquiry">Enquiry</a></div>
@@ -80,6 +86,12 @@
       <button data-filter="ticketing">Ticketing</button>
       <button data-filter="china">China Scholarship</button>
     </div>
+    <div class="video-strip single">
+      <figure><video autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/videos/4285866/pictures/preview-0.jpg" aria-label="Airport par jahaz takeoff ke liye tayyar"><source src="https://videos.pexels.com/video-files/4285866/4285866-hd_1280_720_30fps.mp4" type="video/mp4"></video><figcaption>Ticketing — Europe &amp; Arab Countries</figcaption></figure>
+    </div>
+    <label class="sort-row">Rate sort karein
+      <select id="sort-select"><option value="default">Default order</option><option value="low">Rate: kam → zyada</option><option value="high">Rate: zyada → kam</option></select>
+    </label>
     <div class="grid" id="package-grid"></div>
   </section>
 
@@ -160,7 +172,49 @@
     <p id="coverage"><strong>Coverage:</strong> Azad Kashmir, Rawalpindi, Islamabad aur tamam Pakistan — online aur WhatsApp enquiry ke zariye. Har shehar mein office ka dawa nahi kiya jata.</p>
   </section>
 
-  <section class="section" id="enquiry">
+  <section class="section" id="documents">
+    <h2>Documents Checklist</h2>
+    <p class="lead">Jo documents tayyar hain un par tick lagayein, phir list WhatsApp par bhej dein. Ye aam documents hain — final list har case mein WhatsApp par confirm karein.</p>
+    <div class="tabs" id="doc-tabs">
+      <button data-doc="umrah" class="active" type="button">Umrah / Hajj</button>
+      <button data-doc="china" type="button">China Scholarship</button>
+      <button data-doc="ticketing" type="button">Ticketing</button>
+    </div>
+    <article class="card">
+      <div id="doc-list"></div>
+      <p class="meta"><b>Progress:</b> <span id="doc-progress">0%</span></p>
+      <div class="progress"><span id="doc-bar"></span></div>
+      <a class="btn wa" id="doc-wa" target="_blank" rel="noopener" href="https://wa.me/923005315320">WhatsApp par List Bhejein</a>
+    </article>
+  </section>
+
+  <section class="section alt" id="calculator">
+    <h2>Budget Calculator</h2>
+    <p class="lead">Package aur afraad select karein, total estimate nazar aa jayega. Ye sirf estimate hai — final rate, hotel aur dates WhatsApp par confirm karein.</p>
+    <article class="card">
+      <form class="form" id="calc-form">
+        <label>Service / Package <select id="calc-package"></select></label>
+        <label>Afraad (persons) <input id="calc-persons" type="number" min="1" max="50" value="1"></label>
+      </form>
+      <p class="price" id="calc-total">—</p>
+      <p class="price-note" id="calc-note"></p>
+      <a class="btn wa" id="calc-wa" target="_blank" rel="noopener" href="https://wa.me/923005315320">WhatsApp par Final Rate Confirm</a>
+    </article>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>Aksar Sawal (FAQ)</h2>
+    <div class="faq">
+      <details><summary>Rate confirm kaise hoga?</summary><p>Har package card par "WhatsApp par Rate Confirm" button hai. Wahan package ka naam khud likha jayega, aur final fare, hotel aur dates booking se pehle WhatsApp par likh kar confirm kiye jate hain. Website ke rates reference fares hain, guaranteed nahi.</p></details>
+      <details><summary>Hotel distance ka kya matlab hai?</summary><p>Har Umrah/Hajj package par Makkah aur Madinah hotel ka Haram / Masjid-e-Nabawi se faasla likha hai. Kuch hotels shuttle service dete hain, woh bhi card par wazeh hai. Exact hotel booking par likh kar confirm karein.</p></details>
+      <details><summary>Main Azad Kashmir se hun, enquiry kaise karun?</summary><p>Aap online aur WhatsApp enquiry se rabta kar sakte hain — Muzaffarabad, Mirpur, Kotli, Rawalakot, Bagh, Bhimber samait tamam Pakistan se. Har shehar mein office ka dawa nahi kiya jata; rehnumai WhatsApp 0300 5315320 par milti hai.</p></details>
+      <details><summary>China scholarship ke liye eligibility kaise check hogi?</summary><p>Apni degree, marks aur documents WhatsApp par bhejein, eligibility check kar di jayegi. Koi bhi scholarship seat ki guarantee nahi de sakta — apply sirf official portals par karein, aur MBBS se pehle PMDC/ECFMG recognition lazmi confirm karein.</p></details>
+      <details><summary>B2B agent kaise banein?</summary><p>Travel agents aur sub-agents, khaas tor par Azad Kashmir, Rawalpindi aur Islamabad se, WhatsApp par B2B account ki darkhwast bhejein. Wholesale rates aur login secure owner system mein hain, public website par nahi.</p></details>
+      <details><summary>Booking aur payment ka process kya hai?</summary><p>Pehle WhatsApp par final rate, hotel, transport aur dates likh kar confirm karein, phir documents aur payment ka tareeqa wahin tay hota hai. Koi bhi payment final confirmation se pehle na bhejein.</p></details>
+    </div>
+  </section>
+
+  <section class="section alt" id="enquiry">
     <h2>Enquiry</h2>
     <p class="lead">Form bharein, enquiry seedha WhatsApp par chali jayegi. Is GitHub copy mein leads database backend setup ke baad lagega (README dekhein).</p>
     <form id="enquiry-form" class="form">
@@ -181,6 +235,12 @@
   <p class="small">Rates reference fares hain, guaranteed nahi. Final fare, hotel, transport aur dates booking se pehle WhatsApp par likh kar confirm karein.</p>
 </footer>
 
+<nav class="mobile-bar" aria-label="Quick actions">
+  <a href="tel:+923005315320">Call</a>
+  <a href="https://wa.me/923005315320" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="#packages">Packages</a>
+  <a href="#enquiry">Enquiry</a>
+</nav>
 <a class="wa-float" href="https://wa.me/923005315320" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
 <script src="data.js"></script>
 <script src="app.js"></script>
