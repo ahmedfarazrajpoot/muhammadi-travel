@@ -79,3 +79,9 @@ footer a{color:var(--gold2);font-weight:750}
   .mobile-bar a:nth-child(2){background:#1faa55}
   .grid,.grid.three{grid-template-columns:1fr}
 }
+.page-head h1{font-size:clamp(1.8rem,4vw,2.8rem);color:var(--green);margin:.4rem 0 .8rem;line-height:1.15}
+.breadcrumb{color:var(--muted);font-size:.95rem}.breadcrumb a{font-weight:700;text-decoration:none}
+.related{justify-content:flex-start}
+.cat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.cat-cards a.card{text-decoration:none;color:var(--ink);display:block}
+.cat-cards a.card:hover{border-color:var(--gold)}
