@@ -105,3 +105,47 @@ section[id],footer[id]{scroll-margin-top:96px}
 .breadcrumb a{color:var(--green2)}
 .card .btn{margin-right:.4rem}
 @media(max-width:640px){.arabic-big{font-size:1.45rem}.panel{max-height:70vh;overflow:auto}}
+
+/* Quran Pak reader 2027-01-02 */
+.surah-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.6rem;margin-top:.8rem}
+.surah-btn{display:flex;align-items:center;gap:.7rem;text-align:left;background:#fffdf6;border:1px solid #e3d5ae;border-radius:.9rem;padding:.7rem .8rem;cursor:pointer;font:inherit;color:var(--ink);min-height:64px}
+.surah-btn:hover,.surah-btn:focus-visible{border-color:var(--green);background:#f3ecd4;outline:2px solid var(--green);outline-offset:1px}
+.surah-num{flex:0 0 auto;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.surah-names{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+.surah-names strong{color:var(--green);font-size:1.02rem}
+.surah-names small{color:#5a5342;font-size:.8rem}
+.surah-ar{flex:0 1 auto;color:var(--green);font-size:1.05rem;text-align:right}
+.reader-top{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+.reader-nav{display:flex;gap:.5rem;flex-wrap:wrap}
+.reader-top .btn[disabled]{opacity:.4;cursor:default}
+.reader-card h2{color:var(--green);margin-bottom:.2rem}
+.reader-arname{font-size:1.9rem;line-height:1.9;color:var(--green);text-align:center;margin:.3rem 0}
+.tarjuma-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.8rem 0}
+.tarjuma-tabs button{font:inherit;padding:.45rem .9rem;border-radius:999px;border:1px solid #cbbf9d;background:#fff;color:var(--ink);cursor:pointer}
+.tarjuma-tabs button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.ayah{border-bottom:1px solid #efe6c8;padding:1rem .2rem}
+.ayah-ar{font-size:1.65rem;line-height:2.3;color:#14251c;text-align:right;margin:0 0 .5rem;overflow-wrap:anywhere}
+.ayah-num{color:var(--green);font-size:1.1rem;white-space:nowrap}
+.ayah-ur{font-size:1.08rem;line-height:2.1;color:#2c2c22;text-align:right;margin:.25rem 0;overflow-wrap:anywhere}
+.tarjuma-label{font-weight:700;color:var(--green);font-size:.85rem}
+@media(max-width:640px){.surah-grid{grid-template-columns:1fr}.ayah-ar{font-size:1.45rem;line-height:2.2}.reader-arname{font-size:1.6rem}}
+
+/* Darood Pak book 2027-01-02 */
+.book-wrap{max-width:760px;margin:0 auto}
+.book{position:relative;background:linear-gradient(135deg,#0b3d2a,#14532d);border-radius:14px 22px 22px 14px;padding:14px 14px 14px 26px;box-shadow:0 18px 40px rgba(11,61,42,.35)}
+.book-spine{position:absolute;left:10px;top:14px;bottom:14px;width:6px;border-radius:3px;background:linear-gradient(#d4af37,#8a6d1f)}
+.book-page{background:linear-gradient(#fffdf4,#fdf6dd);border-radius:6px 14px 14px 6px;padding:1.6rem 1.4rem 1.2rem;min-height:420px;color:#2c2c22;box-shadow:inset 6px 0 14px rgba(138,109,31,.18)}
+.book-page.turn-next{animation:pageNext .45s ease}
+.book-page.turn-prev{animation:pagePrev .45s ease}
+@keyframes pageNext{from{transform:perspective(900px) rotateY(-14deg);opacity:.35}to{transform:none;opacity:1}}
+@keyframes pagePrev{from{transform:perspective(900px) rotateY(14deg);opacity:.35}to{transform:none;opacity:1}}
+.book-kicker{text-align:center;color:var(--green);font-size:1.5rem;margin:0}
+.book-page h2{text-align:center;color:var(--green);margin:.4rem 0 .1rem}
+.book-sub{text-align:center;color:#6b5d33;margin:.1rem 0 1rem;font-size:1rem}
+.book-arabic{font-size:1.55rem;line-height:2.35;text-align:center;color:#14251c;overflow-wrap:anywhere}
+.book-roman{font-size:1rem;line-height:1.75;color:#44402f;text-align:center;margin-top:1rem}
+.book-urdu{font-size:1.12rem;line-height:2.15;text-align:center;color:#2c2c22;margin-top:1rem;overflow-wrap:anywhere}
+.book-pageno{text-align:center;color:#8a6d1f;font-weight:700;margin-top:1.2rem}
+.book-controls{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;align-items:center;margin:1rem 0 .4rem}
+.book-controls select{font:inherit;padding:.55rem .7rem;border:1px solid #cbbf9d;border-radius:.7rem;background:#fff;color:var(--ink);max-width:100%}
+@media(max-width:640px){.book{padding:10px 10px 10px 20px}.book-page{padding:1.2rem 1rem 1rem;min-height:380px}.book-arabic{font-size:1.35rem;line-height:2.25}}
