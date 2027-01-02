@@ -85,3 +85,12 @@ footer a{color:var(--gold2);font-weight:750}
 .cat-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
 .cat-cards a.card{text-decoration:none;color:var(--ink);display:block}
 .cat-cards a.card:hover{border-color:var(--gold)}
+
+/* Evening improve 2027-01-02: headings/buttons fixed bars ke neeche na chhupain */
+section[id],footer[id]{scroll-margin-top:96px}
+@media(max-width:640px){
+  section[id],footer[id]{scroll-margin-top:150px}
+  .hero-content{padding-bottom:5.5rem}
+  body{padding-bottom:calc(4.2rem + env(safe-area-inset-bottom))}
+  .mobile-bar{padding-bottom:env(safe-area-inset-bottom)}
+}
