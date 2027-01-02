@@ -149,3 +149,12 @@ section[id],footer[id]{scroll-margin-top:96px}
 .book-controls{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;align-items:center;margin:1rem 0 .4rem}
 .book-controls select{font:inherit;padding:.55rem .7rem;border:1px solid #cbbf9d;border-radius:.7rem;background:#fff;color:var(--ink);max-width:100%}
 @media(max-width:640px){.book{padding:10px 10px 10px 20px}.book-page{padding:1.2rem 1rem 1rem;min-height:380px}.book-arabic{font-size:1.35rem;line-height:2.25}}
+
+/* Hajj/Umrah guide 2027-01-02 */
+.guide h3{color:var(--green);margin:1.4rem 0 .5rem;font-size:1.15rem}
+.guide li{margin:.35rem 0;line-height:1.65}
+.dua{background:#fdf6dd;border:1px solid #e3d5ae;border-radius:.9rem;padding:1rem;margin:.8rem 0}
+.dua-ar{font-size:1.5rem;line-height:2.25;text-align:center;color:#14251c;margin:0}
+.dua-roman{text-align:center;color:#44402f;line-height:1.7;margin:.6rem 0 0}
+.dua-ur{text-align:center;font-size:1.08rem;line-height:2.1;color:#2c2c22;margin:.5rem 0 0}
+@media(max-width:640px){.dua-ar{font-size:1.3rem}}
