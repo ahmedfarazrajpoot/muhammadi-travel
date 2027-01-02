@@ -195,7 +195,7 @@ if (surahGrid) {
   const browser = document.getElementById("surah-browser");
   const reader = document.getElementById("surah-reader");
   const status = document.getElementById("reader-status");
-  let current = 0, tarjuma = "both", cache = {};
+  let current = 0, tarjuma = "k", cache = {};
   function showList(push) {
     reader.hidden = true; browser.hidden = false; current = 0;
     if (push && location.hash) history.pushState(null, "", location.pathname);
@@ -205,7 +205,7 @@ if (surahGrid) {
     document.getElementById("reader-title").textContent = d.n + ". " + d.enName;
     document.getElementById("reader-arname").textContent = d.arName;
     document.getElementById("reader-meta").textContent =
-      d.meaning + " · " + d.type + " · " + d.ayahs.length + " ayahs · Arabic matn + Kanzul Iman (Ahmad Raza Khan) + Maududi tarjuma";
+      d.meaning + " · " + d.type + " · " + d.ayahs.length + " ayahs · Source: Taj Quran — Arabic matn + Kanzul Iman (Imam Ahmad Raza Khan)";
     document.getElementById("reader-ayahs").innerHTML = d.ayahs.map((a,i) =>
       `<div class="ayah"><p class="ayah-ar" dir="rtl" lang="ar">${esc(a.ar)} <span class="ayah-num">﴿${i+1}﴾</span></p>` +
       (tarjuma !== "m" && a.k ? `<p class="ayah-ur" dir="rtl" lang="ur"><span class="tarjuma-label">Kanzul Iman:</span> ${esc(a.k)}</p>` : "") +
