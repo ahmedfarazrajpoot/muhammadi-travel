@@ -118,3 +118,35 @@ function updateCalc() {
     encodeURIComponent("Assalamualaikum, budget estimate confirm karna hai: " + p.title + ", " + persons + " afraad, estimate " + fmt(total) + ". Final rate bata dein.");
 }
 if(calcSel){calcSel.addEventListener("change", updateCalc);document.getElementById("calc-persons").addEventListener("input", updateCalc);updateCalc();}
+
+// Speed/data saving: videos play only while visible on screen.
+// Paused when scrolled past or the tab is hidden; no autoplay at all
+// when the visitor prefers reduced motion or has data-saver on.
+(function () {
+  const videos = [...document.querySelectorAll("video[autoplay]")];
+  if (!videos.length) return;
+  const noAutoplay =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    (navigator.connection && navigator.connection.saveData);
+  if (noAutoplay) {
+    videos.forEach(v => { v.removeAttribute("autoplay"); v.pause(); });
+    return;
+  }
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !document.hidden) e.target.play().catch(() => {});
+      else e.target.pause();
+    });
+  }, { threshold: 0.15 });
+  videos.forEach(v => io.observe(v));
+  document.addEventListener("visibilitychange", () => {
+    videos.forEach(v => {
+      if (document.hidden) v.pause();
+      else {
+        const r = v.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) v.play().catch(() => {});
+      }
+    });
+  });
+})();
